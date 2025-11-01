@@ -1,0 +1,16 @@
+{
+  "name": "IDE Copilot Monitor",
+  "description": "Real-time IDE health checker + Cursor bridge",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_icon": "icons/128.png" },
+  "permissions": ["tabs", "scripting", "storage"],
+  "host_permissions": ["http://localhost:8080/*", "ws://localhost:8080/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["http://localhost:3000/*", "http://127.0.0.1:3000/*"],
+    "js": ["content-script.js"],
+    "run_at": "document_start"
+  }]
+}
